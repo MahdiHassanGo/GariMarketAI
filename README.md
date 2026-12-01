@@ -12,8 +12,11 @@ Full-stack Bangladesh car-discovery, cheapest-deal comparison, Facebook post par
 ### 1. Upper Price Comparison Panel (Best Cheapest Deal + 3–4 Close-Price Alternative Models)
 ![GariMarket AI Upper Price Comparison](docs/screenshots/comparison-panel.jpg)
 
-### 2. Multi-Turn AI Car Market Advisor & Live Bangladesh Portal Listings
-![GariMarket AI Advisor and Matching BD Listings](docs/screenshots/ai-advisor-listings.jpg)
+### 2. Multi-Turn AI Car Market Advisor (`[C#]` & `[W#]` Grounding)
+![GariMarket AI Advisor Chat](docs/screenshots/ai-advisor-chat.jpg)
+
+### 3. Verified Source Citations & Live Bangladesh Listings Grid
+![GariMarket AI Citations and Listings Grid](docs/screenshots/listings-grid.jpg)
 
 ---
 
