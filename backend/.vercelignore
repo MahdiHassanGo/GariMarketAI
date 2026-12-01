@@ -1,0 +1,4 @@
+tests/
+lancedb_data/
+.env*
+node_modules/

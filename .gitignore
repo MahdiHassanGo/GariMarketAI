@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.next-*/
+dist/
+dist-vercel/
+public_static/
+.env
+.env.*
+!.env.example
+backend/lancedb_data/
+*.tsbuildinfo
+.DS_Store
+*.log
+.vercel
+client/.vercel
+backend/.vercel

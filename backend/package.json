@@ -1,0 +1,39 @@
+{
+  "name": "@rentwise/learn-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../.env --watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "prisma generate",
+    "vercel-build": "prisma generate && tsc --noEmit && bun build src/vercelApp.ts --target=node --format=esm --packages=external --outfile=dist-vercel/index.mjs && mkdir -p public_static && printf 'User-agent: *\\nDisallow: /\\n' > public_static/robots.txt"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.42.1",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
+    "@langchain/openai": "^1.8.5",
+    "@node-rs/argon2": "^2.0.2",
+    "@prisma/client": "^6.8.2",
+    "apache-arrow": "^21.2.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.3",
+    "@types/supertest": "^6.0.3",
+    "prisma": "^6.8.2",
+    "supertest": "^7.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}
