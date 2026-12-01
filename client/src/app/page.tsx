@@ -128,9 +128,9 @@ export default function GariMarketPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       {/* Header */}
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[rgb(142,168,195)]/50 pb-4">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--gm-slate)]/50 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[rgb(244,115,33)] text-slate-950 shadow-xs">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--gm-orange)] text-slate-950 shadow-xs">
             <Car className="h-5 w-5" />
           </div>
           <div>
@@ -141,7 +141,7 @@ export default function GariMarketPage() {
         <button
           type="button"
           onClick={() => setShowImport((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[rgb(142,168,195)] bg-[rgb(255,238,179)]/70 px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-[rgb(255,238,179)]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--gm-slate)] bg-[var(--gm-butter)]/70 px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-[var(--gm-butter)]"
         >
           <Plus className="h-4 w-4" />
           Paste FB Post
@@ -154,7 +154,7 @@ export default function GariMarketPage() {
           e.preventDefault();
           void runSearch();
         }}
-        className="mb-6 grid grid-cols-1 gap-3 rounded-xl border border-[rgb(142,168,195)]/60 bg-white p-4 shadow-xs sm:grid-cols-12"
+        className="mb-6 grid grid-cols-1 gap-3 rounded-xl border border-[var(--gm-slate)]/60 bg-white p-4 shadow-xs sm:grid-cols-12"
       >
         <div className="sm:col-span-5">
           <label className="mb-1 block text-xs font-medium text-slate-700">Any Car Brand / Model</label>
@@ -162,7 +162,7 @@ export default function GariMarketPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="e.g. Toyota Harrier, Suzuki Swift, Honda Vezel"
-            className="w-full rounded-lg border border-[rgb(142,168,195)] px-3 py-2 text-sm focus:border-[rgb(244,115,33)] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--gm-slate)] px-3 py-2 text-sm focus:border-[var(--gm-orange)] focus:outline-none"
           />
         </div>
         <div className="sm:col-span-3">
@@ -170,7 +170,7 @@ export default function GariMarketPage() {
           <select
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            className="w-full rounded-lg border border-[rgb(142,168,195)] bg-white px-3 py-2 text-sm focus:border-[rgb(244,115,33)] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--gm-slate)] bg-white px-3 py-2 text-sm focus:border-[var(--gm-orange)] focus:outline-none"
           >
             {BD_LOCATIONS.map((loc) => (
               <option key={loc} value={loc}>
@@ -188,14 +188,14 @@ export default function GariMarketPage() {
             value={maxPriceLakh}
             onChange={(e) => setMaxPriceLakh(e.target.value)}
             placeholder="e.g. 45"
-            className="w-full rounded-lg border border-[rgb(142,168,195)] px-3 py-2 text-sm tabular-nums focus:border-[rgb(244,115,33)] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--gm-slate)] px-3 py-2 text-sm tabular-nums focus:border-[var(--gm-orange)] focus:outline-none"
           />
         </div>
         <div className="flex items-end sm:col-span-2">
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[rgb(244,115,33)] px-4 py-2 text-sm font-bold text-slate-950 hover:brightness-95 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--gm-orange)] px-4 py-2 text-sm font-bold text-slate-950 hover:brightness-95 disabled:opacity-60"
           >
             <Search className="h-4 w-4" />
             {loading ? 'Searching...' : 'Search'}
@@ -207,7 +207,7 @@ export default function GariMarketPage() {
               type="checkbox"
               checked={includeWeb}
               onChange={(e) => setIncludeWeb(e.target.checked)}
-              className="rounded border-[rgb(142,168,195)] accent-[rgb(244,115,33)]"
+              className="rounded border-[var(--gm-slate)] accent-[var(--gm-orange)]"
             />
             Search live Bangladesh portals (bikroy, bhalogari, garirbazar, cars45, carupdatebd via Tavily)
           </label>
@@ -219,7 +219,7 @@ export default function GariMarketPage() {
               setMaxPriceLakh('');
               void runSearch({ q: '', location: 'All' });
             }}
-            className="text-xs font-semibold text-slate-700 hover:text-[rgb(244,115,33)]"
+            className="text-xs font-semibold text-slate-700 hover:text-[var(--gm-orange)]"
           >
             Show all BD cars
           </button>
@@ -228,7 +228,7 @@ export default function GariMarketPage() {
 
       {/* Paste Facebook Post Drawer */}
       {showImport && (
-        <form onSubmit={handleImportPost} className="mb-6 rounded-xl border border-[rgb(142,168,195)] bg-[rgb(255,238,179)]/35 p-4 shadow-xs">
+        <form onSubmit={handleImportPost} className="mb-6 rounded-xl border border-[var(--gm-slate)] bg-[var(--gm-butter)]/35 p-4 shadow-xs">
           <h2 className="text-sm font-semibold text-slate-900">Import Facebook Marketplace / Group Post</h2>
           <p className="mb-3 text-xs text-slate-700">
             Facebook blocks automated login-walled scraping. Paste the post text here to extract price, BD location, seller/page name, and phone number.
@@ -238,7 +238,7 @@ export default function GariMarketPage() {
               value={fbSeller}
               onChange={(e) => setFbSeller(e.target.value)}
               placeholder="Seller or FB Page Name (e.g. Dhaka Auto Deals)"
-              className="rounded-lg border border-[rgb(142,168,195)] bg-white px-3 py-2 text-sm sm:col-span-1"
+              className="rounded-lg border border-[var(--gm-slate)] bg-white px-3 py-2 text-sm sm:col-span-1"
             />
             <textarea
               required
@@ -246,12 +246,12 @@ export default function GariMarketPage() {
               value={fbText}
               onChange={(e) => setFbText(e.target.value)}
               placeholder="Paste post text: e.g. Toyota Harrier 2018 Uttara Price 54 lakh Call 01711-223344"
-              className="rounded-lg border border-[rgb(142,168,195)] bg-white px-3 py-2 text-sm sm:col-span-2"
+              className="rounded-lg border border-[var(--gm-slate)] bg-white px-3 py-2 text-sm sm:col-span-2"
             />
           </div>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-xs text-slate-800">{importMsg ?? ''}</span>
-            <button type="submit" className="rounded-lg bg-[rgb(244,115,33)] px-4 py-1.5 text-xs font-bold text-slate-950 hover:brightness-95">
+            <button type="submit" className="rounded-lg bg-[var(--gm-orange)] px-4 py-1.5 text-xs font-bold text-slate-950 hover:brightness-95">
               Extract & Add to Comparison
             </button>
           </div>
@@ -264,7 +264,7 @@ export default function GariMarketPage() {
 
       {/* UPPER COMPARISON PANEL */}
       {best && (
-        <section className="mb-6 rounded-xl border border-[rgb(142,168,195)]/60 bg-white p-4 shadow-xs">
+        <section className="mb-6 rounded-xl border border-[var(--gm-slate)]/60 bg-white p-4 shadow-xs">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900">
               Upper Price Comparison · Best Cheapest vs. 3–4 Close-Price Models
@@ -273,9 +273,9 @@ export default function GariMarketPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="rounded-xl border-2 border-[rgb(244,115,33)] bg-[rgb(255,238,179)]/45 p-4 lg:col-span-4">
+            <div className="rounded-xl border-2 border-[var(--gm-orange)] bg-[var(--gm-butter)]/45 p-4 lg:col-span-4">
               <div className="mb-2 flex items-center justify-between">
-                <span className="rounded-full bg-[rgb(244,115,33)] px-2.5 py-0.5 text-xs font-bold text-slate-950">
+                <span className="rounded-full bg-[var(--gm-orange)] px-2.5 py-0.5 text-xs font-bold text-slate-950">
                   Best Cheapest Match
                 </span>
                 {best.savingsVsAvgMajor > 0 && (
@@ -290,7 +290,7 @@ export default function GariMarketPage() {
                 ({formatBdt(best.priceMajor).lakh}) · {best.year} · {best.fuelType}
               </p>
 
-              <dl className="mt-3 space-y-1.5 border-t border-[rgb(244,115,33)]/30 pt-3 text-xs text-slate-800">
+              <dl className="mt-3 space-y-1.5 border-t border-[var(--gm-orange)]/30 pt-3 text-xs text-slate-800">
                 <div className="flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-slate-600" />
                   <span>{best.location}</span>
@@ -305,7 +305,7 @@ export default function GariMarketPage() {
                     <span className="font-semibold text-slate-950">{best.contactPhone}</span>
                   </span>
                   {best.sourceUrl && (
-                    <a href={best.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-slate-950 underline decoration-[rgb(244,115,33)] hover:text-[rgb(244,115,33)]">
+                    <a href={best.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-slate-950 underline decoration-[var(--gm-orange)] hover:text-[var(--gm-orange)]">
                       Open <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
@@ -319,10 +319,10 @@ export default function GariMarketPage() {
                 const diffLakh = (alt.priceDiffMajor / 100_000).toFixed(2);
                 const diffLabel = alt.priceDiffMajor >= 0 ? `+${diffLakh}L` : `${diffLakh}L`;
                 return (
-                  <div key={alt.id} className="flex flex-col justify-between rounded-xl border border-[rgb(180,215,205)] bg-[rgb(180,215,205)]/25 p-3.5">
+                  <div key={alt.id} className="flex flex-col justify-between rounded-xl border border-[var(--gm-sage)] bg-[var(--gm-sage)]/25 p-3.5">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <span className="rounded bg-[rgb(180,215,205)] px-2 py-0.5 text-[11px] font-bold text-slate-900">
+                        <span className="rounded bg-[var(--gm-sage)] px-2 py-0.5 text-[11px] font-bold text-slate-900">
                           {alt.brand} {alt.model}
                         </span>
                         <span className="text-xs font-bold text-slate-700 tabular-nums">{diffLabel}</span>
@@ -332,7 +332,7 @@ export default function GariMarketPage() {
                         {bdt} <span className="text-xs font-normal text-slate-700">({lakh})</span>
                       </p>
                     </div>
-                    <div className="mt-2.5 space-y-1 border-t border-[rgb(180,215,205)] pt-2 text-xs text-slate-700">
+                    <div className="mt-2.5 space-y-1 border-t border-[var(--gm-sage)] pt-2 text-xs text-slate-700">
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{alt.location}</span>
                         <span className="font-semibold text-slate-900">{sourceBadgeLabel(alt)}</span>
@@ -342,7 +342,7 @@ export default function GariMarketPage() {
                           <Phone className="h-3 w-3" />{alt.contactPhone}
                         </span>
                         {alt.sourceUrl && (
-                          <a href={alt.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-[rgb(244,115,33)]">
+                          <a href={alt.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-[var(--gm-orange)]">
                             Listing <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
@@ -357,10 +357,10 @@ export default function GariMarketPage() {
       )}
 
       {/* Conversational AI Advisor */}
-      <section className="mb-6 rounded-xl border border-[rgb(142,168,195)]/60 bg-white p-4 shadow-xs">
+      <section className="mb-6 rounded-xl border border-[var(--gm-slate)]/60 bg-white p-4 shadow-xs">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[rgb(244,115,33)]" />
+            <Sparkles className="h-4 w-4 text-[var(--gm-orange)]" />
             <h2 className="text-sm font-bold text-slate-900">AI Car Market Advisor (Live Web + Verified Grounding)</h2>
           </div>
           {chatHistory.length > 0 && (
@@ -382,21 +382,21 @@ export default function GariMarketPage() {
                 key={p}
                 type="button"
                 onClick={() => void sendChatPrompt(p)}
-                className="rounded-full border border-[rgb(142,168,195)] bg-[rgb(255,238,179)]/45 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-[rgb(255,238,179)]"
+                className="rounded-full border border-[var(--gm-slate)] bg-[var(--gm-butter)]/45 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-[var(--gm-butter)]"
               >
                 {p}
               </button>
             ))}
           </div>
         ) : (
-          <div className="mb-4 max-h-96 space-y-3 overflow-y-auto rounded-lg border border-[rgb(142,168,195)]/50 bg-[rgb(180,215,205)]/15 p-3">
+          <div className="mb-4 max-h-96 space-y-3 overflow-y-auto rounded-lg border border-[var(--gm-slate)]/50 bg-[var(--gm-sage)]/15 p-3">
             {chatHistory.map((turn, idx) => (
               <div key={idx} className={turn.role === 'USER' ? 'flex justify-end' : 'flex justify-start'}>
                 <div
                   className={
                     turn.role === 'USER'
-                      ? 'max-w-[85%] rounded-2xl bg-[rgb(142,168,195)] px-4 py-2.5 text-sm font-medium text-slate-950'
-                      : 'w-full max-w-3xl rounded-2xl border border-[rgb(142,168,195)]/60 bg-white px-4 py-3 text-sm text-slate-900 shadow-2xs'
+                      ? 'max-w-[85%] rounded-2xl bg-[var(--gm-slate)] px-4 py-2.5 text-sm font-medium text-slate-950'
+                      : 'w-full max-w-3xl rounded-2xl border border-[var(--gm-slate)]/60 bg-white px-4 py-3 text-sm text-slate-900 shadow-2xs'
                   }
                 >
                   {turn.role === 'USER' ? (
@@ -407,7 +407,7 @@ export default function GariMarketPage() {
                         <ReactMarkdown skipHtml>{turn.content}</ReactMarkdown>
                       </div>
                       {turn.citations && turn.citations.length > 0 && (
-                        <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[rgb(180,215,205)] pt-2">
+                        <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[var(--gm-sage)] pt-2">
                           {turn.citations.map((c) =>
                             c.url ? (
                               <a
@@ -415,13 +415,13 @@ export default function GariMarketPage() {
                                 href={c.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 rounded bg-[rgb(255,238,179)]/65 px-2 py-0.5 text-xs font-medium text-slate-900 ring-1 ring-[rgb(142,168,195)] hover:bg-[rgb(255,238,179)]"
+                                className="inline-flex items-center gap-1 rounded bg-[var(--gm-butter)]/65 px-2 py-0.5 text-xs font-medium text-slate-900 ring-1 ring-[var(--gm-slate)] hover:bg-[var(--gm-butter)]"
                               >
                                 [{c.evidenceId}] {c.title}
                                 <ExternalLink className="h-3 w-3" />
                               </a>
                             ) : (
-                              <span key={c.evidenceId} className="rounded bg-[rgb(180,215,205)]/50 px-2 py-0.5 text-xs text-slate-900 ring-1 ring-[rgb(142,168,195)]">
+                              <span key={c.evidenceId} className="rounded bg-[var(--gm-sage)]/50 px-2 py-0.5 text-xs text-slate-900 ring-1 ring-[var(--gm-slate)]">
                                 [{c.evidenceId}] {c.title}
                               </span>
                             ),
@@ -450,12 +450,12 @@ export default function GariMarketPage() {
             value={aiQuestion}
             onChange={(e) => setAiQuestion(e.target.value)}
             placeholder="Ask about ANY car in Bangladesh (e.g. Cheapest Toyota Harrier in Dhaka)..."
-            className="flex-1 rounded-lg border border-[rgb(142,168,195)] px-3 py-2 text-sm focus:border-[rgb(244,115,33)] focus:outline-none"
+            className="flex-1 rounded-lg border border-[var(--gm-slate)] px-3 py-2 text-sm focus:border-[var(--gm-orange)] focus:outline-none"
           />
           <button
             type="submit"
             disabled={aiLoading || !aiQuestion.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[rgb(244,115,33)] px-4 py-2 text-sm font-bold text-slate-950 hover:brightness-95 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--gm-orange)] px-4 py-2 text-sm font-bold text-slate-950 hover:brightness-95 disabled:opacity-60"
           >
             <Send className="h-4 w-4" />
             {aiLoading ? 'Searching...' : 'Ask AI'}
@@ -472,10 +472,10 @@ export default function GariMarketPage() {
           {(data?.listings ?? []).map((car) => {
             const { bdt, lakh } = formatBdt(car.priceMajor);
             return (
-              <article key={car.id} className="flex flex-col justify-between rounded-xl border border-[rgb(142,168,195)]/60 bg-white p-4 shadow-xs">
+              <article key={car.id} className="flex flex-col justify-between rounded-xl border border-[var(--gm-slate)]/60 bg-white p-4 shadow-xs">
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded bg-[rgb(180,215,205)]/65 px-2 py-0.5 font-semibold text-slate-900">{sourceBadgeLabel(car)}</span>
+                    <span className="rounded bg-[var(--gm-sage)]/65 px-2 py-0.5 font-semibold text-slate-900">{sourceBadgeLabel(car)}</span>
                     <span className="text-slate-600">{car.year} · {car.transmission}</span>
                   </div>
                   <h3 className="mt-2 text-sm font-bold text-slate-900">{car.title}</h3>
@@ -484,18 +484,18 @@ export default function GariMarketPage() {
                   </p>
                   <p className="mt-1 text-xs text-slate-600">{car.description}</p>
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-[rgb(142,168,195)]/40 pt-2.5 text-xs">
+                <div className="mt-3 flex items-center justify-between border-t border-[var(--gm-slate)]/40 pt-2.5 text-xs">
                   <span className="inline-flex items-center gap-1 text-slate-700">
                     <MapPin className="h-3.5 w-3.5 text-slate-500" />
                     {car.location}
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
-                      <Phone className="h-3.5 w-3.5 text-[rgb(244,115,33)]" />
+                      <Phone className="h-3.5 w-3.5 text-[var(--gm-orange)]" />
                       {car.contactPhone}
                     </span>
                     {car.sourceUrl && (
-                      <a href={car.sourceUrl} target="_blank" rel="noreferrer" className="text-slate-600 hover:text-[rgb(244,115,33)]">
+                      <a href={car.sourceUrl} target="_blank" rel="noreferrer" className="text-slate-600 hover:text-[var(--gm-orange)]">
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
@@ -511,7 +511,7 @@ export default function GariMarketPage() {
             <h3 className="mb-2 text-sm font-bold text-slate-900">BD Portal Pages Found (Tavily)</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {data!.webListings.map((w) => (
-                <a key={w.url} href={w.url} target="_blank" rel="noreferrer" className="block rounded-xl border border-[rgb(142,168,195)]/60 bg-[rgb(255,238,179)]/25 p-3.5 hover:border-[rgb(244,115,33)]">
+                <a key={w.url} href={w.url} target="_blank" rel="noreferrer" className="block rounded-xl border border-[var(--gm-slate)]/60 bg-[var(--gm-butter)]/25 p-3.5 hover:border-[var(--gm-orange)]">
                   <div className="flex items-center justify-between text-xs text-slate-600">
                     <span className="font-semibold text-slate-800">{w.sourceName}</span>
                     <span>{w.detectedLocation ?? 'Bangladesh'}</span>
