@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  --gm-butter: rgb(255, 238, 179);
+  --gm-sage: rgb(180, 215, 205);
+  --gm-slate: rgb(142, 168, 195);
+  --gm-orange: rgb(244, 115, 33);
+}
+
 body {
-  background-color: #f8fafc;
+  background-color: #fffdf5;
   color: #0f172a;
 }
